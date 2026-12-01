@@ -44,11 +44,11 @@ const RED_FLAG_TERMS = [
 
 const QUICK_CHIPS = [
   { label: "demam batuk", query: "demam batuk", isDanger: false },
-  { label: "diabetes", query: "diabetes sering haus sering kencing", isDanger: false },
-  { label: "sakit kepala", query: "sakit kepala pusing berputar", isDanger: false },
-  { label: "nyeri sendi", query: "nyeri sendi bengkak jempol kaki", isDanger: false },
-  { label: "flu", query: "flu demam batuk pilek", isDanger: false },
-  { label: "nyeri dada kiri & sesak", query: "nyeri dada sebelah kiri sesak napas keringat dingin", isDanger: true }
+  { label: "diabetes", query: "diabetes", isDanger: false },
+  { label: "sakit kepala", query: "sakit kepala", isDanger: false },
+  { label: "nyeri sendi", query: "nyeri sendi", isDanger: false },
+  { label: "flu", query: "flu", isDanger: false },
+  { label: "nyeri dada kiri & sesak", query: "nyeri dada sebelah kiri sesak", isDanger: true }
 ];
 
 function renderHighlightedText(text: string, queryWords: string[]) {

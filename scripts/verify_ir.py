@@ -86,6 +86,14 @@ def main() -> int:
     if full_summary_count:
         english_results = engine.search_vsm("asthma", top_k=10)
         check(bool(english_results), "Pencarian dari judul/full summary Bahasa Inggris menghasilkan hasil")
+        # Pastikan term dari badan full summary masuk ke vocabulary, bukan hanya judul.
+        summary_only_term_found = any(
+            term in engine.df
+            for doc in documents
+            for term in preprocess_english_text(doc.get("source_full_summary_text", ""))
+            if term not in preprocess_english_text(doc.get("source_title", ""))
+        )
+        check(summary_only_term_found, "Term dari isi full summary (di luar judul) ikut masuk indeks")
     check(all(item["rank"] == index for index, item in enumerate(vsm, start=1)), "Peringkat VSM berurutan")
     check(all(item["rank"] == index for index, item in enumerate(bm25, start=1)), "Peringkat BM25 berurutan")
 

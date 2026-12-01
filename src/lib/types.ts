@@ -16,6 +16,8 @@ export interface MedicalDocument {
   source_snapshot: string;
   /** Full English summary from the official MedlinePlus Health Topics XML. */
   source_full_summary?: string;
+  /** HTML-stripped plain-text derivative used for search indexing and safe display. */
+  source_full_summary_text?: string;
   source_language?: string;
   source_also_called?: string[];
   source_mesh_terms?: string[];
@@ -47,6 +49,8 @@ export interface SearchResult {
   source_excerpt: string;
   source_snapshot: string;
   source_full_summary?: string;
+  /** HTML-stripped plain-text derivative used for search indexing and safe display. */
+  source_full_summary_text?: string;
   source_language?: string;
   source_also_called?: string[];
   source_mesh_terms?: string[];

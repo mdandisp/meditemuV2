@@ -1,0 +1,34 @@
+{
+  "corpus_name": "MediTemu MedlinePlus Health Topics Corpus",
+  "document_count": 135,
+  "unique_doc_ids": 135,
+  "unique_source_urls": 135,
+  "unique_medlineplus_topic_ids": 135,
+  "full_summaries_present": 135,
+  "full_summary_storage": "source_full_summary (original HTML fragment)",
+  "full_summary_indexing": "source_full_summary_text (HTML-stripped plain text)",
+  "source": "MedlinePlus.gov — U.S. National Library of Medicine (NLM/NIH)",
+  "source_language": "English",
+  "source_snapshot": "2026-12-01",
+  "source_xml_file": "mplus_topics_compressed_2026-12-01.zip",
+  "source_xml_sha256": "a2573ae07a19a2a55b4d2a405f03d1da76ee27b041fe1a4b387e6bbfd7fb2115",
+  "source_retrieved_at_utc": "2026-12-01T15:58:01+00:00",
+  "categories": {
+    "Infeksi Tropis & Virus": 17,
+    "Sistem Pernapasan": 14,
+    "Sistem Kardiovaskular": 11,
+    "Sistem Pencernaan": 24,
+    "Sistem Saraf & Kepala": 11,
+    "Tulang & Sendi": 12,
+    "Dermatologi & Alergi": 15,
+    "Metabolik & Endokrin": 7,
+    "Ginjal & Saluran Kemih": 5,
+    "THT & Mata": 12,
+    "Kesehatan Mental & Psikosomatis": 7
+  },
+  "notes": [
+    "source_full_summary dipertahankan apa adanya sebagai HTML sumber.",
+    "source_full_summary_text adalah teks turunan untuk indexing dan UI; tag HTML dibuang.",
+    "Metadata Bahasa Indonesia (nama penyakit, gejala, deskripsi, pencegahan, kategori, urgensi) merupakan kurasi proyek dan bukan terjemahan resmi MedlinePlus."
+  ]
+}

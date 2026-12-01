@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import json
 import math
+from html import unescape
+from html.parser import HTMLParser
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -16,6 +18,29 @@ from ir_types import (
     SystemEvaluationSummary,
 )
 from preprocessing import preprocess_english_text, preprocess_query_bilingual, preprocess_text
+
+
+
+class _HTMLTextExtractor(HTMLParser):
+    """Mengubah fragmen HTML MedlinePlus menjadi teks biasa untuk indexing."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.parts: list[str] = []
+
+    def handle_data(self, data: str) -> None:
+        self.parts.append(data)
+
+    def get_text(self) -> str:
+        return " ".join(" ".join(self.parts).split())
+
+
+def strip_html_to_text(value: str) -> str:
+    parser = _HTMLTextExtractor()
+    parser.feed(unescape(value or ""))
+    parser.close()
+    return parser.get_text()
+
 
 RED_FLAG_TERMS: tuple[str, ...] = (
     "nyeri dada", "sesak berat", "sulit bernapas", "tidak sadar", "hilang kesadaran",
@@ -84,7 +109,8 @@ class MedicalIREngine:
                 document.get("source_title", ""),
                 " ".join(document.get("source_also_called", []) or []),
                 " ".join(document.get("source_mesh_terms", []) or []),
-                document.get("source_full_summary", ""),
+                document.get("source_meta_description", ""),
+                document.get("source_full_summary_text", "") or strip_html_to_text(document.get("source_full_summary", "")),
             ))
             english_tokens = preprocess_english_text(english_text)
             self.english_vocabulary.update(english_tokens)

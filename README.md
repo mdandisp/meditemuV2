@@ -4,32 +4,21 @@ MediTemu adalah aplikasi temu kembali informasi kesehatan berbasis korpus 135 to
 
 ## Status dataset dan sumber
 
-File `src/data/medical_dataset.json` yang disertakan dalam paket ini adalah **seed metadata** 135 dokumen. File tersebut memiliki metadata Indonesia yang dikurasi tim dan tautan/topik MedlinePlus, tetapi belum memuat full summary sumber. Untuk menghasilkan korpus final, jalankan builder di bawah ini terlebih dahulu.
+File `src/data/medical_dataset.json` yang disertakan dalam paket ini sudah berisi **135 dokumen final** dari dataset yang diberikan: seluruh record memiliki `source_full_summary` asli (fragmen HTML) dan `source_full_summary_text` (turunan teks biasa tanpa tag HTML). Field asli dipertahankan untuk provenance; versi teks biasa dipakai oleh mesin IR dan UI agar markup HTML tidak ikut terindeks/ditampilkan. `src/data/corpus_manifest.json` mencatat jumlah dokumen, ID unik, sumber, snapshot, nama XML, dan checksum yang disediakan dalam dataset.
 
-Builder akan menemukan ZIP terbaru yang ditautkan pada `https://medlineplus.gov/xml.html`, mengunduh XML resmi, lalu mencocokkan 135 ID topik yang telah dipetakan. Hasilnya menyimpan teks lengkap pada elemen XML `full-summary` ke `source_full_summary`, metadata `also-called`, MeSH, grup topik, snapshot XML, nama file, serta checksum SHA-256. Perlu dibedakan: full summary adalah ringkasan resmi yang tampil pada halaman topik, bukan salinan penuh seluruh halaman web dan bukan artikel jurnal ilmiah. Builder gagal secara eksplisit jika satu ID hilang atau full summary kosong; file dataset lama tidak akan ditimpa oleh hasil parsial.
+Full summary adalah ringkasan resmi pada topik MedlinePlus, bukan salinan penuh seluruh halaman web dan bukan artikel jurnal ilmiah. Data `source_full_summary` yang disediakan pengguna mencatat snapshot 2026-12-01 dan checksum XML. Paket ini mempertahankan metadata provenance tersebut; file ZIP XML asli tidak disertakan, sehingga checksum belum diverifikasi ulang terhadap ZIP sumber. Jika ingin mereproduksi snapshot dari nol, lihat prosedur builder di bawah.
 
 MedlinePlus menjelaskan bahwa Health Topics XML memuat metadata topik, full summary, vocabulary, dan tautan terkait. Gunakan atribusi “Information source: MedlinePlus.gov” dan jangan menyiratkan bahwa MedlinePlus/NLM mendukung aplikasi ini. Lihat <https://medlineplus.gov/xml.html> dan <https://medlineplus.gov/xmldescription.html>.
 
-### 1. Siapkan korpus final
+### Membangun ulang korpus dari XML resmi (opsional)
 
-Python 3.10 atau lebih baru, koneksi internet, dan ruang disk yang cukup diperlukan untuk unduh file XML. Dari direktori root proyek: 
+Python 3.10 atau lebih baru, koneksi internet, dan ruang disk yang cukup diperlukan. Dari direktori root proyek:
 
 ```powershell
 py -3 scripts/build_medlineplus_corpus.py
 ```
 
-Builder otomatis mengunduh file ZIP terbaru ke `data/raw/`, lalu menghasilkan: 
-
-- `src/data/medical_dataset.json` — 135 dokumen dengan full summary asli.
-- `src/data/corpus_manifest.json` — snapshot, URL unduhan, jumlah dokumen, timestamp, dan SHA-256.
-
-Apabila file XML sudah diunduh manual, gunakan: 
-
-```powershell
-py -3 scripts/build_medlineplus_corpus.py --xml data/raw/mplus_topics_compressed_YYYY-MM-DD.zip
-```
-
-Jangan mengedit `source_full_summary` secara manual. Jika data Indonesia perlu diperbaiki, edit metadata kurasi pada seed JSON sebelum builder dijalankan atau lakukan patch terkontrol setelahnya dan dokumentasikan perubahannya.
+Builder menghasilkan `medical_dataset.json` dan `corpus_manifest.json` dari XML resmi. Jangan jalankan bila hanya ingin menggunakan dataset final yang sudah disertakan. Untuk rebuild dari snapshot tertentu, gunakan argumen `--xml` sesuai petunjuk script.
 
 ## Persyaratan
 
@@ -93,7 +82,7 @@ npm.cmd run build
 - Metadata sumber bahasa Inggris: `source_title`, `source_also_called`, `source_mesh_terms`, dan `source_full_summary`.
 - Kanal Bahasa Indonesia menggunakan normalisasi/stemming konservatif proyek. Kanal sumber Inggris ditokenisasi tanpa stemmer Bahasa Indonesia agar kata Inggris tidak rusak.
 - `precaution` dan `urgency_level` tidak dimasukkan ke indeks relevansi; keduanya adalah informasi pendukung/keamanan, bukan sinyal ranking.
-- `source_excerpt` tetap menjadi kutipan singkat tampilan; jangan menyebutnya full text. `source_full_summary` adalah teks sumber lengkap yang digunakan indeks setelah builder dijalankan.
+- `source_excerpt` tetap menjadi kutipan singkat tampilan; jangan menyebutnya full text. `source_full_summary` adalah fragmen HTML sumber asli; `source_full_summary_text` adalah hasil ekstraksi teks yang digunakan indeks setelah tag HTML dibuang.
 
 ## Definisi model dan metrik
 

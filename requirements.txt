@@ -1,0 +1,2 @@
+# Backend MediTemu menggunakan standard library Python; tidak membutuhkan pip install.
+# Direkomendasikan Python 3.10 atau lebih baru.

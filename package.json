@@ -1,0 +1,29 @@
+{
+  "name": "medisearch-ir-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MediTemu: Platform Temu Kembali Informasi Gejala Medis Edukatif (Next.js App Router + Tailwind CSS v4)",
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "verify": "python scripts/verify_ir.py",
+    "verify:backend": "python scripts/verify_ir.py",
+    "corpus:build": "python scripts/build_medlineplus_corpus.py",
+    "corpus:verify": "python scripts/verify_ir.py"
+  },
+  "dependencies": {
+    "next": "^15.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.8.0"
+  }
+}
